@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP STORE | Smart Light Sound Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            latin: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#050505',
+              900: '#0A0A0B',
+              800: '#121215',
+              700: '#1A1A1F'
+            },
+            gold: {
+              300: '#F5E0A3',
+              400: '#E6C265',
+              500: '#D4AF37',
+              600: '#B08D26',
+              700: '#8A6B16'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #050505;
+      color: #F4F4F5;
+      scroll-behavior: smooth;
+    }
+    .gold-foil-text {
+      background: linear-gradient(135deg, #F5E0A3 0%, #D4AF37 45%, #B08D26 80%, #F5E0A3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #E6C265 0%, #D4AF37 50%, #B08D26 100%);
+      color: #050505;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(212, 175, 55, 0.35);
+    }
+    .hairline-border {
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .ambient-glow {
+      background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.14) 0%, rgba(168, 85, 247, 0.08) 40%, transparent 72%);
+    }
+    input:focus, select:focus {
+      border-color: #D4AF37 !important;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+    .delivery-radio:checked + label {
+      border-color: #D4AF37;
+      background: rgba(212, 175, 55, 0.12);
+      color: #F5E0A3;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- Top Editorial Notice -->
+  <div class="bg-obsidian-900 border-b border-gold-500/20 text-center py-2.5 px-4 text-xs tracking-wide text-zinc-300">
+    توصيل سريع إلى <span class="text-gold-400 font-bold">المنزل أو المكتب (Stop Desk)</span> لجميع الولايات • الدفع نقداً عند الاستلام
+  </div>
+
+  <!-- Minimalist Luxury Header -->
+  <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <img src="logo.png" alt="SP STORE Logo" class="h-12 w-auto object-contain rounded-lg">
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#overview" class="hover:text-gold-400 transition">نظرة عامة</a>
+        <a href="#specs" class="hover:text-gold-400 transition">المواصفات التقنية</a>
+        <a href="#gallery" class="hover:text-gold-400 transition">تفاصيل التصميم</a>
+        <a href="#order-section" class="hover:text-gold-400 transition">الطلب المباشر</a>
+      </nav>
+
+      <a href="#order-section" class="gold-btn font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-lg">
+        اطلب الآن — 1700 DA
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Showcase -->
+  <section id="overview" class="relative py-14 lg:py-24 overflow-hidden border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-6 space-y-6 text-right">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-800 hairline-border text-xs font-semibold text-gold-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+          إصدار محدود • توصيل للمنزل أو المكتب (Stop Desk)
+        </div>
+
+        <h1 class="font-latin text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-white" dir="ltr">
+          Smart Light <span class="gold-foil-text">Sound Machine</span>
+        </h1>
+
+        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">
+          تحفة مكتبية تجمع بين الإضاءة المحيطية الذكية متعددة الألوان، الشحن اللاسلكي السريع لهاتفك، مكبر صوت بلوتوث عالي النقاء، وساعة رقمية بمنبه هادئ في تصميم هندسي واحد.
+        </p>
+
+        <!-- Price Block -->
+        <div class="bg-obsidian-900/90 hairline-border rounded-2xl p-5 max-w-md flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-zinc-400 mb-1">السعر الترويجي الحالي</span>
+            <div class="flex items-baseline gap-3">
+              <span class="font-latin text-3xl sm:text-4xl font-extrabold text-gold-400">1700 DA</span>
+              <span class="font-latin text-base text-zinc-500 line-through">2000 DA</span>
+            </div>
+          </div>
+          <div class="text-left">
+            <span class="inline-block bg-gold-500/15 text-gold-300 border border-gold-500/30 text-xs font-bold px-3 py-1.5 rounded-lg">
+              توفير 300 DA
+            </span>
+            <span class="block text-[11px] text-zinc-400 mt-1.5">الدفع عند الاستلام</span>
+          </div>
+        </div>
+
+        <!-- CTA Actions -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-2 max-w-md">
+          <a href="#order-section" class="gold-btn flex-1 py-4 px-6 rounded-xl font-extrabold text-center text-sm sm:text-base cursor-pointer">
+            تأكيد الطلب المباشر الآن
+          </a>
+          <button onclick="openQuickModal()" class="flex-1 py-4 px-6 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white border border-white/15 font-bold text-sm transition cursor-pointer">
+            طلب سريع في نافذة منبثقة
+          </button>
+        </div>
+
+        <!-- Key Highlights Strip -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-md text-xs">
+          <div>
+            <span class="block font-bold text-gold-400 text-sm">58 ولاية</span>
+            <span class="text-zinc-400">منزل أو مكتب</span>
+          </div>
+          <div>
+            <span class="block font-bold text-gold-400 text-sm">4 في 1</span>
+            <span class="text-zinc-400">إضاءة، صوت، شاحن، ساعة</span>
+          </div>
+          <div>
+            <span class="block font-bold text-gold-400 text-sm">ضمان المعاينة</span>
+            <span class="text-zinc-400">افحص قبل الدفع</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Visual Stage -->
+      <div class="lg:col-span-6 relative flex items-center justify-center">
+        <div class="absolute inset-0 ambient-glow pointer-events-none"></div>
+        <div class="relative w-full max-w-lg rounded-3xl overflow-hidden bg-obsidian-900 hairline-border p-3 shadow-2xl">
+          <div class="relative rounded-2xl overflow-hidden bg-black aspect-square">
+            <img src="product.jpg" alt="Smart Light Sound Machine" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 right-4 left-4 bg-obsidian-950/85 backdrop-blur-md hairline-border rounded-xl px-4 py-3 flex items-center justify-between">
+              <div>
+                <p class="font-latin text-xs font-bold text-gold-400">SMART LIGHT SOUND MACHINE</p>
+                <p class="text-[11px] text-zinc-300">متوفر حالياً في المخزون — جاهز للشحن</p>
+              </div>
+              <span class="font-latin text-sm font-extrabold text-white bg-gold-600/30 border border-gold-500/40 px-2.5 py-1 rounded-md">1700 DA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Technical Specifications Bento -->
+  <section id="specs" class="py-16 lg:py-20 bg-obsidian-900/60 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-gold-400">المواصفات والوظائف</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">أربعة أجهزة أساسية في تصميم واحد</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md">مصمم ليمنح غرفتك أو مكتبك إضاءة مريحة وتنظيماً عملياً دون فوضى الأسلاك.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-obsidian-800/80 hairline-border rounded-2xl p-6 space-y-3">
+          <span class="font-latin text-xs font-extrabold text-gold-400">01 / AMBIENT RGB</span>
+          <h3 class="text-lg font-extrabold text-white">إضاءة محيطية ذكية</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">أوضاع إضاءة متدرجة ومتفاعلة تناسب أجواء الاسترخاء، القراءة، أو النوم الهادئ بلمسة واحدة.</p>
+        </div>
+
+        <div class="bg-obsidian-800/80 hairline-border rounded-2xl p-6 space-y-3">
+          <span class="font-latin text-xs font-extrabold text-gold-400">02 / WIRELESS CHARGE</span>
+          <h3 class="text-lg font-extrabold text-white">شاحن لاسلكي مدمج</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">قاعدة شحن لاسلكي مدمجة في منتصف القوس لشحن هاتفك بسهولة أثناء النوم أو العمل.</p>
+        </div>
+
+        <div class="bg-obsidian-800/80 hairline-border rounded-2xl p-6 space-y-3">
+          <span class="font-latin text-xs font-extrabold text-gold-400">03 / HI-FI AUDIO</span>
+          <h3 class="text-lg font-extrabold text-white">مكبر صوت بلوتوث</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">صوت محيطي واضح ومتوازن لتشغيل المقاطع الصوتية أو أصوات الطبيعة المريحة قبل النوم.</p>
+        </div>
+
+        <div class="bg-obsidian-800/80 hairline-border rounded-2xl p-6 space-y-3">
+          <span class="font-latin text-xs font-extrabold text-gold-400">04 / DIGITAL CLOCK</span>
+          <h3 class="text-lg font-extrabold text-white">ساعة رقمية ومنبه</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">شاشة LED رقمية واضحة لعرض الوقت مع منبه صباحي لطيف يحاكي شروق الشمس.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail & Trust Banner -->
+  <section id="gallery" class="py-16 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden hairline-border bg-obsidian-900 p-2">
+          <img src="product.jpg" alt="Smart Light Sound Machine Detail" class="w-full h-80 sm:h-96 object-cover rounded-xl">
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <span class="text-xs font-bold text-gold-400">لماذا يختاره زبائن SP STORE؟</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white leading-snug">تصميم عصري يجمع الأناقة والعملية على طاولة السرير أو المكتب</h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-obsidian-900 p-4 rounded-xl border border-white/10">
+            <p class="font-bold text-gold-300 mb-1">خياران مرنان للتوصيل</p>
+            <p class="text-xs text-zinc-400">اختر التوصيل حتى باب المنزل أو الاستلام من مكتب التوصيل (Stop Desk) بسعر مخفض.</p>
+          </div>
+          <div class="bg-obsidian-900 p-4 rounded-xl border border-white/10">
+            <p class="font-bold text-gold-300 mb-1">الدفع عند الاستلام 100%</p>
+            <p class="text-xs text-zinc-400">لا حاجة للدفع المسبق؛ تسلم طردك وتتفحصه أولاً ثم تدفع المبلغ.</p>
+          </div>
+          <div class="bg-obsidian-900 p-4 rounded-xl border border-white/10">
+            <p class="font-bold text-gold-300 mb-1">أزرار تحكم سهلة ومباشرة</p>
+            <p class="text-xs text-zinc-400">تغيير ألوان الإضاءة، ضبط المنبه، والتحكم في الصوت بضغطة زر بسيطة.</p>
+          </div>
+          <div class="bg-obsidian-900 p-4 rounded-xl border border-white/10">
+            <p class="font-bold text-gold-300 mb-1">هدية مثالية وأنيقة</p>
+            <p class="text-xs text-zinc-400">يأتي بتغليف محكم ومظهر فاخر يناسب غرف النوم والمكاتب العصرية.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Order Form Section -->
+  <section id="order-section" class="py-16 lg:py-24 bg-obsidian-900/40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs font-bold text-gold-400">طلب مباشر بدون سلة تسوق</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">أدخل معلوماتك لإرسال الطلب</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-2">اختر ولايتك وطريقة التوصيل (للمنزل أو للمكتب) وسيحسب السعر تلقائياً</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Order Summary Card -->
+        <div class="lg:col-span-5 bg-obsidian-900 hairline-border rounded-2xl p-6 space-y-5">
+          <div class="flex items-center gap-4 pb-5 border-b border-white/10">
+            <img src="product.jpg" alt="Smart Light Sound Machine" class="w-20 h-20 rounded-xl object-cover border border-gold-500/30">
+            <div>
+              <span class="text-[11px] text-gold-400 font-bold">المنتج المختار</span>
+              <h3 class="font-latin font-extrabold text-base text-white">Smart Light Sound Machine</h3>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="font-latin font-extrabold text-gold-400 text-base">1700 DA</span>
+                <span class="font-latin text-xs text-zinc-500 line-through">2000 DA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between text-zinc-400">
+              <span>سعر الوحدة:</span>
+              <span class="font-latin font-bold text-white">1700 DA</span>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>الكمية:</span>
+              <span id="summaryQty" class="font-latin font-bold text-white">1</span>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>طريقة التوصيل:</span>
+              <span id="summaryMethod" class="font-bold text-gold-300">توصيل إلى المنزل</span>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>تكلفة التوصيل (<span id="summaryWilayaName">قالمة</span>):</span>
+              <span id="summaryShipping" class="font-latin font-bold text-white">600 DA</span>
+            </div>
+            <div class="flex justify-between items-center pt-3 border-t border-white/10 text-base font-black">
+              <span class="text-white">المجموع الإجمالي:</span>
+              <span id="summaryTotal" class="font-latin text-xl text-gold-400">2300 DA</span>
+            </div>
+          </div>
+
+          <div class="bg-obsidian-950/80 rounded-xl p-3.5 border border-white/5 text-[11px] text-zinc-400 leading-relaxed">
+            بعد الضغط على زر التأكيد، سيتم تحويل تفاصيل طلبك مباشرة إلى واتساب متجر <span class="text-gold-400 font-bold">SP STORE</span> لتسريع عملية الشحن.
+          </div>
+        </div>
+
+        <!-- Direct Customer Input Form -->
+        <form id="mainOrderForm" class="lg:col-span-7 bg-obsidian-900 hairline-border rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-2">الاسم الكامل *</label>
+              <input type="text" id="custName" required placeholder="أدخل اسمك ولقبك" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-2">رقم الهاتف *</label>
+              <input type="tel" id="custPhone" required placeholder="05 / 06 / 07 XX XX XX XX" dir="ltr" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm text-left outline-none">
+            </div>
+          </div>
+
+          <!-- Delivery Type Selector (Home vs Stop Desk) -->
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-2">اختر نوع التوصيل *</label>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <input type="radio" name="mainDeliveryType" id="typeHome" value="home" checked class="hidden delivery-radio" onchange="recalcMainForm()">
+                <label for="typeHome" class="block cursor-pointer rounded-xl border border-white/15 bg-obsidian-950 p-3.5 text-center transition">
+                  <span class="block font-extrabold text-sm">توصيل إلى المنزل</span>
+                  <span id="mainHomePriceTag" class="block font-latin text-xs text-gold-400 mt-0.5">600 DA</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="mainDeliveryType" id="typeDesk" value="desk" class="hidden delivery-radio" onchange="recalcMainForm()">
+                <label for="typeDesk" id="typeDeskLabel" class="block cursor-pointer rounded-xl border border-white/15 bg-obsidian-950 p-3.5 text-center transition">
+                  <span class="block font-extrabold text-sm">توصيل للمكتب (Stop Desk)</span>
+                  <span id="mainDeskPriceTag" class="block font-latin text-xs text-gold-400 mt-0.5">400 DA</span>
+                </label>
+              </div>
+            </div>
+            <p id="mainDeskNotice" class="hidden text-[11px] text-amber-400 mt-1.5">ملاحظة: التوصيل للمكتب (Stop Desk) غير متوفر حالياً في هذه الولاية، تم اعتماد التوصيل للمنزل.</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-2">الولاية *</label>
+              <select id="custWilaya" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm outline-none"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-2">الكمية المطلوبة</label>
+              <div class="flex items-center bg-obsidian-950 border border-white/15 rounded-xl overflow-hidden h-[48px]">
+                <button type="button" onclick="updateQty(-1)" class="w-12 h-full bg-obsidian-800 hover:bg-obsidian-700 text-gold-400 font-black text-lg cursor-pointer">-</button>
+                <input type="number" id="custQty" value="1" min="1" max="10" readonly class="w-full text-center bg-transparent font-latin font-extrabold text-white text-base outline-none">
+                <button type="button" onclick="updateQty(1)" class="w-12 h-full bg-obsidian-800 hover:bg-obsidian-700 text-gold-400 font-black text-lg cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-2">البلدية / العنوان الكامل *</label>
+            <input type="text" id="custAddress" required placeholder="اكتب اسم البلدية والحي أو مكتب الاستلام" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-white text-sm outline-none">
+          </div>
+
+          <button type="submit" class="gold-btn w-full py-4 rounded-xl font-black text-base cursor-pointer">
+            إرسال الطلب الآن عبر واتساب — الدفع عند الاستلام
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="bg-obsidian-950 border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center 
