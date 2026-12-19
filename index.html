@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP STORE | Smart Light & USB Star Light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif'],
+            latin: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            obsidian: { 950: '#09090B', 900: '#111114', 800: '#18181B', 700: '#27272A' },
+            gold: { 200: '#FBF0D1', 300: '#F5E0A3', 400: '#E6C265', 500: '#C9A227', 600: '#A68218', 700: '#85650F' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body, button, input, select, textarea { font-family: 'Tajawal', sans-serif; }
+    body.sp-grid-pattern {
+      --grid-line-color: #E2E2E5;
+      background-color: #F5F5F7;
+      background-image:
+        linear-gradient(0deg, transparent 24%, var(--grid-line-color) 25%, var(--grid-line-color) 26%, transparent 27%, transparent 74%, var(--grid-line-color) 75%, var(--grid-line-color) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, var(--grid-line-color) 25%, var(--grid-line-color) 26%, transparent 27%, transparent 74%, var(--grid-line-color) 75%, var(--grid-line-color) 76%, transparent 77%, transparent);
+      background-size: 55px 55px;
+      color: #111114;
+      scroll-behavior: smooth;
+    }
+    .gold-foil-text {
+      background: linear-gradient(135deg, #D4AF37 0%, #B08D26 55%, #8A6B16 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #E6C265 0%, #D4AF37 50%, #B89225 100%);
+      color: #09090B;
+      box-shadow: 0 10px 25px -5px rgba(184, 146, 37, 0.4);
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .gold-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    /* Conic Animated Gold Button */
+    @keyframes spinConicBorder {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .animated-gold-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      overflow: hidden; border-radius: 0.9rem; padding: 2px; background: #18181B;
+      box-shadow: 0 10px 24px -8px rgba(9, 9, 11, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .animated-gold-btn:hover { transform: translateY(-2px); }
+    .animated-gold-btn::before {
+      content: ""; position: absolute; top: 50%; left: 50%; width: 220%; aspect-ratio: 1 / 1;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 215deg, rgba(184, 146, 37, 0.45) 265deg, #F5E0A3 315deg, #D4AF37 345deg, transparent 360deg);
+      animation: spinConicBorder 3.2s linear infinite; will-change: transform; pointer-events: none;
+    }
+    .animated-gold-btn-inner {
+      position: relative; z-index: 1; width: 100%; display: flex; align-items: center; justify-content: center;
+      border-radius: calc(0.9rem - 2px); background: radial-gradient(circle at 50% 0%, #1C1C21 0%, #09090B 78%);
+      color: #F5E0A3; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Product Card */
+    .product-card-shell {
+      position: relative;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 162, 39, 0.35);
+      border-radius: 1.25rem;
+      box-shadow: 0 16px 36px -14px rgba(17, 17, 20, 0.12);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      overflow: hidden;
+    }
+    .product-card-shell:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 162, 39, 0.72);
+      box-shadow: 0 22px 44px -14px rgba(201, 162, 39, 0.2);
+    }
+
+    /* Noise Modal */
+    .noise-modal-card {
+      position: relative; background-color: #09090B;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .noise-modal-content {
+      position: relative; z-index: 1;
+      background: linear-gradient(180deg, rgba(24, 24, 27, 0.45) 0%, rgba(9, 9, 11, 0.72) 100%);
+    }
+    .dark-delivery-radio:checked + label {
+      border-color: #D4AF37; background: rgba(212, 175, 55, 0.14);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Infinite Marquee */
+    .infinite-marquee-viewport { overflow: hidden; width: 100%; user-select: none; }
+    .infinite-marquee-track { display: flex; width: max-content; will-change: transform; }
+    .infinite-marquee-group { display: flex; align-items: center; flex-shrink: 0; }
+
+    /* Mini Product Slider */
+    .product-slider {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .product-slider::-webkit-scrollbar { display: none; }
+    .product-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+
+    /* Wilaya Scroll List */
+    .wilaya-scroll-list {
+      max-height: 210px; overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: #D4AF37 transparent;
+    }
+    .wilaya-scroll-list::-webkit-scrollbar { width: 4px; }
+    .wilaya-scroll-list::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 999px; }
+
+    /* Receipt Printer */
+    .printer-machine {
+      position: relative; width: 100%; border-radius: 1.5rem; border: 1px solid #27272A;
+      background: linear-gradient(180deg, #1E1E22 0%, #111114 100%);
+      padding: 0.75rem 0.75rem 2rem 0.75rem;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+    }
+    .printer-screen {
+      position: relative; overflow: hidden; border-radius: 0.85rem;
+      border: 1px solid #09090B; background: #09090B; padding: 0.9rem 1rem;
+    }
+    .printer-slot {
+      position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0.75rem;
+      height: 0.55rem; border-radius: 0.25rem; background: #050507; border: 1px solid #27272A; z-index: 40;
+    }
+    .printer-output-window {
+      position: relative; z-index: 50; margin-top: -0.9rem;
+      width: calc(86% + 2rem); max-width: 100%; padding: 0 1rem 1.25rem 1rem; overflow: hidden;
+    }
+    .receipt-paper-wrapper {
+      position: relative; transform: translateY(calc(-100% + 2px)); opacity: 0;
+      will-change: transform, opacity; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+    }
+    .receipt-paper-wrapper.is-printing { opacity: 1; animation: steppedPaperFeed 1.85s linear forwards; }
+    .receipt-paper-wrapper.is-complete { opacity: 1; transform: translateY(0%); }
+    .receipt-paper {
+      position: relative; background-color: #FCFBF8; color: #111114;
+      padding: 1.65rem 1.35rem 1.85rem 1.35rem;
+      border-bottom: 3px dashed #D4D4D8;
+    }
+    @keyframes steppedPaperFeed {
+      0% { transform: translateY(calc(-100% + 2px)); }
+      100% { transform: translateY(0%); }
+    }
+    @keyframes printerPulseLed { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .led-blink { animation: printerPulseLed 0.9s infinite ease-in-out; }
+  </style>
+</head>
+<body class="sp-grid-pattern antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- Infinite Slider Top Notice -->
+  <div id="topNoticeMarquee" class="bg-obsidian-950 py-2 text-[11px] sm:text-xs tracking-wider text-gold-400 font-bold border-b border-gold-500/30 infinite-marquee-viewport" dir="ltr">
+    <div id="topNoticeTrack" class="infinite-marquee-track">
+      <div id="topNoticeGroup1" class="infinite-marquee-group gap-10 pr-10">
+        <span class="font-latin inline-flex items-center gap-2"><span class="text-gold-500">✦</span> Quality you trust, Prices you love</span>
+        <span class="inline-flex items-center gap-2 text-zinc-200"><span class="text-gold-500">✦</span> توصيل سريع لجميع الولايات (للمنزل أو المكتب)</span>
+        <span class="inline-flex items-center gap-2"><span class="text-gold-500">✦</span> الدفع عند الاستلام مع فحص المنتج</span>
+        <span class="font-latin inline-flex items-center gap-2 text-zinc-200"><span class="text-gold-500">✦</span> SP STORE — Smart Light &amp; USB Star Light</span>
+      </div>
+      <div id="topNoticeGroup2" aria-hidden="true" class="infinite-marquee-group gap-10 pr-10"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="bg-obsidian-950 p-1 rounded-xl border border-gold-500/40 shadow-sm">
+          <img src="logo.png" alt="SP STORE Logo" class="h-8 sm:h-10 w-auto object-contain rounded-lg" onerror="this.style.display='none'">
+        </div>
+        <span class="font-latin font-extrabold text-base sm:text-lg tracking-tight text-obsidian-950">SP <span class="text-gold-600">STORE</span></span>
+      </a>
+      <span class="text-[11px] sm:text-xs font-bold bg-amber-50 text-gold-700 border border-gold-400/40 px-2.5 sm:px-3.5 py-1 rounded-full">
+        اختر منتجك للطلب المباشر
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Catalog Section (Always 2 Columns Side-by-Side) -->
+  <main class="max-w-6xl mx-auto px-2.5 sm:px-6 py-6 sm:py-12">
+    <div class="text-center max-w-xl mx-auto mb-6 sm:mb-10">
+      <span class="inline-block bg-obsidian-950 text-gold-400 text-[10px] sm:text-[11px] font-bold tracking-wider px-3 py-1 rounded-full">تشكيلة SP STORE</span>
+      <h1 class="text-xl sm:text-4xl font-black text-obsidian-950 mt-2.5">
+        اختر المنتج الذي <span class="gold-foil-text">يناسب ذوقك</span>
+      </h1>
+      <p class="text-[11px] sm:text-sm text-zinc-600 mt-1.5">اسحب الصورة لمشاهدة التفاصيل واضغط «اطلب الآن» لتأكيد طلبك مباشرة</p>
+    </div>
+
+    <!-- Side-by-Side Grid: Always 2 Columns on Mobile & Desktop -->
+    <div class="grid grid-cols-2 gap-2.5 sm:gap-7 items-stretch">
+
+      <!-- ================= PRODUCT 1: Smart Light Sound Machine ================= -->
+      <article class="product-card-shell flex flex-col">
+        <div class="relative bg-obsidian-950 aspect-square overflow-hidden group">
+          <div id="slider-0" class="product-slider w-full h-full" dir="ltr">
+            <div class="product-slide"><img src="product1.jpg" alt="Smart Light 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=Smart+Light+1'"></div>
+            <div class="product-slide"><img src="product2.jpg" alt="Smart Light 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=Smart+Light+2'"></div>
+            <div class="product-slide"><img src="product3.jpg" alt="Smart Light 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=Smart+Light+3'"></div>
+          </div>
+          <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-obsidian-950/85 backdrop-blur-md text-gold-400 border border-gold-500/40 text-[9px] sm:text-xs font-extrabold px-1.5 sm:px-2.5 py-0.5 rounded-full">
+            -15%
+          </span>
+          <span id="counter-0" class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-obsidian-950/80 text-white font-latin text-[9px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full" dir="ltr">1/3</span>
+          <div class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-10" dir="ltr">
+            <button type="button" onclick="goSlide(0, 0)" class="dot-0 w-4 h-1.5 rounded-full bg-gold-400 transition-all"></button>
+            <button type="button" onclick="goSlide(0, 1)" class="dot-0 w-1.5 h-1.5 rounded-full bg-white/60 transition-all"></button>
+            <button type="button" onclick="goSlide(0, 2)" class="dot-0 w-1.5 h-1.5 rounded-full bg-white/60 transition-all"></button>
+          </div>
+        </div>
+
+        <div class="p-2.5 sm:p-6 flex flex-col flex-1">
+          <h2 class="font-latin text-xs sm:text-2xl font-extrabold text-obsidian-950 text-center leading-tight min-h-[32px] sm:min-h-0 flex items-center justify-center" dir="ltr">
+            Smart Light <span class="gold-foil-text mr-1 sm:mr-0">Sound Machine</span>
+          </h2>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center sm:gap-3 my-2 sm:my-4 py-1.5 sm:py-2.5 bg-zinc-50 border border-dashed border-gold-500/50 rounded-lg sm:rounded-xl" dir="ltr">
+            <span class="font-latin text-[10px] sm:text-base font-bold text-zinc-400 line-through">2000 DA</span>
+            <span class="font-latin text-base sm:text-3xl font-extrabold text-obsidian-950">1700 DA</span>
+          </div>
+
+          <ul class="space-y-1 sm:space-y-2 text-[10px] sm:text-sm text-zinc-700 font-medium mb-3 sm:mb-6 flex-1 leading-snug">
+            <li>• ✨ إضاءة محيطية RGB ذكية</li>
+            <li>• 🔋 شاحن لاسلكي مدمج</li>
+            <li>• 🔊 مكبر صوت بلوتوث Hi-Fi</li>
+            <li>• ⏰ ساعة رقمية ومنبه صباحي</li>
+          </ul>
+
+          <button type="button" onclick="openProductOrder(0)" class="animated-gold-btn w-full cursor-pointer mt-auto">
+            <span class="animated-gold-btn-inner py-2 sm:py-3.5 px-2 font-black text-[11px] sm:text-base">
+              اطلب الآن
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================= PRODUCT 2: USB STAR LIGHT ================= -->
+      <article class="product-card-shell flex flex-col">
+        <div class="relative bg-obsidian-950 aspect-square overflow-hidden group">
+          <div id="slider-1" class="product-slider w-full h-full" dir="ltr">
+            <div class="product-slide"><img src="starlight1.jpg" alt="USB Star Light 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=USB+STAR+LIGHT+1'"></div>
+            <div class="product-slide"><img src="starlight2.jpg" alt="USB Star Light 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=USB+STAR+LIGHT+2'"></div>
+            <div class="product-slide"><img src="starlight3.jpg" alt="USB Star Light 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x600/111114/E6C265?text=USB+STAR+LIGHT+3'"></div>
+          </div>
+          <span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-obsidian-950/85 backdrop-blur-md text-gold-400 border border-gold-500/40 text-[9px] sm:text-xs font-extrabold px-1.5 sm:px-2.5 py-0.5 rounded-full">
+            -31%
+          </span>
+          <span id="counter-1" class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-obsidian-950/80 text-white font-latin text-[9px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full" dir="ltr">1/3</span>
+          <div class="absolute bottom-2 inset-x-0 flex items-center justify-center gap-1.5 z-10" dir="ltr">
+            <button type="button" onclick="goSlide(1, 0)" class="dot-1 w-4 h-1.5 rounded-full bg-gold-400 transition-all"></button>
+            <button type="button" onclick="goSlide(1, 1)" class="dot-1 w-1.5 h-1.5 rounded-full bg-white/60 transition-all"></button>
+            <button type="button" onclick="goSlide(1, 2)" class="dot-1 w-1.5 h-1.5 rounded-full bg-white/60 transition-all"></button>
+          </div>
+        </div>
+
+        <div class="p-2.5 sm:p-6 flex flex-col flex-1">
+          <h2 class="font-latin text-xs sm:text-2xl font-extrabold text-obsidian-950 text-center leading-tight min-h-[32px] sm:min-h-0 flex items-center justify-center" dir="ltr">
+            USB <span class="gold-foil-text mr-1 sm:mr-0">STAR LIGHT</span>
+          </h2>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center sm:gap-3 my-2 sm:my-4 py-1.5 sm:py-2.5 bg-zinc-50 border border-dashed border-gold-500/50 rounded-lg sm:rounded-xl" dir="ltr">
+            <span class="font-latin text-[10px] sm:text-base font-bold text-zinc-400 line-through">3500 DA</span>
+            <span class="font-latin text-base sm:text-3xl font-extrabold text-obsidian-950">2400 DA</span>
+          </div>
+
+          <ul class="space-y-1 sm:space-y-2 text-[10px] sm:text-sm text-zinc-700 font-medium mb-3 sm:mb-6 flex-1 leading-snug">
+            <li>• ✨ وضعين: إسقاط نجوم + ضوء ليلي دافئ</li>
+            <li>• 🌙 6 أشكال: مجرة درب التبانة، زحل، القمر، المشتري، حوت، فراشة</li>
+            <li>• 🔌 تشغيل بـ USB: شاحن، بوربانك أو كمبيوتر</li>
+            <li>• 👆 زر واحد للتبديل بين الأوضاع</li>
+            <li>• 🛏️ ديكور للغرف، الإقامة والمكاتب</li>
+            <li>• 🎁 فكرة هدية لكل المناسبات</li>
+          </ul>
+
+          <button type="button" onclick="openProductOrder(1)" class="animated-gold-btn w-full cursor-pointer mt-auto">
+            <span class="animated-gold-btn-inner py-2 sm:py-3.5 px-2 font-black text-[11px] sm:text-base">
+              اطلب الآن
+            </span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian-950 border-t border-gold-500/30 py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <p class="font-latin font-extrabold text-sm text-white">SP <span class="text-gold-400">STORE</span></p>
+        <p class="text-xs text-zinc-400">توصيل للمنزل أو المكتب • خدمة الزبائن: <span dir="ltr" class="text-gold-400 font-latin">0542 31 37 38</span></p>
+      </div>
+      <p class="text-xs text-zinc-500">© 2026 SP STORE. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- Unified Quick Order Modal -->
+  <div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="noise-modal-card rounded-2xl max-w-md w-full my-6">
+      <div class="noise-modal-content p-5 sm:p-7 relative">
+        <button type="button" onclick="closeQuickModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-gold-400 flex items-center justify-center text-sm font-bold cursor-pointer">✕</button>
+
+        <div class="flex items-center gap-3.5 pb-4 border-b border-zinc-800">
+          <img id="mProductImg" src="" alt="" class="w-16 h-16 rounded-xl object-cover border border-gold-500/45 shadow-md">
+          <div>
+            <span class="text-[11px] font-extrabold text-gold-400">طلب مباشر سريع</span>
+            <h3 id="mProductTitle" class="font-latin font-extrabold text-sm text-white"></h3>
+            <div class="flex items-center gap-2 mt-0.5" dir="ltr">
+              <span id="mProductOldPrice" class="font-latin text-xs text-zinc-500 line-through"></span>
+              <span id="mProductUnitPrice" class="font-latin font-extrabold text-gold-400 text-sm"></span>
+            </div>
+          </div>
+        </div>
+
+        <form id="modalOrderForm" class="mt-4 space-y-3.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">الاسم *</label>
+              <input type="text" id="mFirstName" required placeholder="الاسم" class="w-full px-3.5 py-3 rounded-xl bg-[#141418] border border-zinc-800 text-white placeholder-zinc-500 text-sm outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">اللقب *</label>
+              <input type="text" id="mLastName" required placeholder="اللقب" class="w-full px-3.5 py-3 rounded-xl bg-[#141418] border border-zinc-800 text-white placeholder-zinc-500 text-sm outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">رقم الهاتف *</label>
+            <input type="tel" id="mPhone" required placeholder="05 / 06 / 07 XX XX XX XX" dir="ltr" class="w-full px-3.5 py-3 rounded-xl bg-[#141418] border border-zinc-800 text-white placeholder-zinc-500 text-sm text-left outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-zinc-300 mb-1">نوع التوصيل *</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <input type="radio" name="modalDeliveryType" id="mTypeHome" value="home" checked class="hidden dark-delivery-radio" onchange="recalcModalForm()">
+                <label for="mTypeHome" class="block cursor-pointer rounded-xl border border-zinc-800 bg-[#141418] p-2.5 text-center transition">
+                  <span class="block font-extrabold text-xs text-white">للمنزل</span>
+                  <span id="mHomePriceTag" class="block font-latin text-[11px] font-bold text-gold-400">اختر الولاية</span>
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="modalDeliveryType" id="mTypeDesk" value="desk" class="hidden dark-delivery-radio" onchange="recalcModalForm()">
+                <label for="mTypeDesk" id="mTypeDeskLabel" class="block cursor-pointer rounded-xl border border-zinc-800 bg-[#141418] p-2.5 text-center transition">
+                  <span class="block font-extrabold text-xs text-white">للمكتب</span>
+                  <span id="mDeskPriceTag" class="block font-latin text-[11px] font-bold text-gold-400">اختر الولاية</span>
+                </label>
+              </div>
+            </div>
+            <p id="mDeskNotice" class="hidden text-[10px] text-amber-400 font-semibold mt-1">التوصيل للمكتب غير متوفر في هذه الولاية.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Searchable Wilaya Dropdown -->
+            <div class="relative" id="modalWilayaPicker">
+              <label class="block text-xs font-bold text-zinc-300 mb-1">الولاية *</label>
+              <input type="hidden" id="mWilaya" value="">
+              <button type="button" id="modalWilayaBtn" onclick="toggleWilayaMenu()" class="w-full px-3 py-3 rounded-xl bg-[#141418] border border-zinc-800 hover:border-gold-500 text-white text-xs font-bold flex items-center justify-between transition cursor-pointer">
+                <span id="modalWilayaSelectedLabel" class="truncate text-zinc-400">اختر ولايتك...</span>
+                <span class="flex items-center gap-1 shrink-0 mr-1">
+                  <span class="hidden font-latin text-[10px] font-extrabold text-gold-400 bg-gold-500/20 px-1.5 py-0.5 rounded" id="modalWilayaSelectedPrice"></span>
+                  <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </span>
+              </button>
+
+              <div id="modalWilayaDropdown" class="hidden absolute z-30 left-0 right-0 mt-1 bg-[#141418] border border-gold-500/45 rounded-2xl shadow-2xl overflow-hidden min-w-[230px]">
+                <div class="p-1.5 border-b border-zinc-800 bg-obsidian-950/90">
+                  <input type="text" id="modalWilayaSearch" oninput="filterWilayaList()" placeholder="ابحث عن الولاية..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#1C1C21] border border-zinc-700 text-white placeholder-zinc-500 text-xs outline-none">
+                </div>
+                <div id="modalWilayaItems" class="wilaya-scroll-list py-2 px-1 space-y-0.5"></div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-zinc-300 mb-1">الكمية</label>
+              <div class="flex items-center bg-[#141418] border border-zinc-800 rounded-xl overflow-hidden h-[44px]">
+                <button type="button" onclick="updateModalQty(-1)" class="w-10 h-full bg-zinc-900 hover:bg-zinc-800 text-gold-400 font-black cursor-pointer">-</button>
+                <input type="number" id="mQty" value="1" min="1" max="10" readonly class="w-full text-center bg-transparent font-latin font-bold text-white text-sm outline-none">
+                <button type="button" onclick="updateModalQty(1)" class="w-10 h-full bg-zinc-900 hover:bg-zinc-800 text-gold-400 font-black cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="modalAddressWrapper">
+            <label class="block text-xs font-bold text-zinc-300 mb-1">البلدية / العنوان الكامل *</label>
+            <input type="text" id="mAddress" required placeholder="البلدية والحي للتوصيل إلى المنزل" class="w-full px-3.5 py-3 rounded-xl bg-[#141418] border border-zinc-800 text-white placeholder-zinc-500 text-sm outline-none">
+          </div>
+
+          <div class="bg-black/60 text-white rounded-xl p-3.5 border border-gold-500/30 text-xs space-y-1.5">
+            <div class="flex justify-between text-zinc-400">
+              <span>سعر المنتج:</span>
+              <span id="mProductPrice" class="font-latin font-bold text-white">--</span>
+            </div>
+            <div class="flex justify-between text-zinc-400">
+              <span>سعر التوصيل (<span id="mMethodLabel">للمنزل</span>):</span>
+              <span id="mShipping" class="font-latin font-bold text-zinc-400">--</span>
+            </div>
+            <div class="flex justify-between font-black text-sm pt-1.5 border-t border-zinc-800">
+              <span class="text-white">السعر الإجمالي:</span>
+              <span id="mTotal" class="font-latin text-gold-400">--</span>
+            </div>
+          </div>
+
+          <button type="submit" id="modalSubmitBtn" class="gold-btn w-full py-3.5 rounded-xl font-black text-sm cursor-pointer">
+            تأكيد الطلب الآن
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Printer Modal -->
+  <div id="printerOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/85 backdrop-blur-md p-4 overflow-y-auto">
+    <section aria-label="Receipt printer" class="relative flex w-full max-w-sm flex-col items-center my-auto">
+      <div class="printer-machine">
+        <div class="relative z-10 flex h-10 items-center justify-between px-1.5 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="printerLed" class="w-2.5 h-2.5 rounded-full bg-gold-400 led-blink"></span>
+            <span class="font-latin text-[11px] font-extrabold tracking-widest text-zinc-400 uppercase">SP STORE • POS-01</span>
+          </div>
+          <span class="font-latin text-[10px] font-bold text-zinc-500 border border-zinc-800 bg-zinc-900/90 px-2 py-0.5 rounded">THERMAL 80MM</span>
+        </div>
+        <div class="printer-screen">
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <span id="printerSpinnerIcon" class="grid size-5 shrink-0 place-items-center text-gold-400">
+                <svg class="animate-spin size-4" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>
+              </span>
+              <span id="printerCheckIcon" class="hidden size-5 shrink-0 place-items-center text-emerald-400">
+                <svg class="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.41 14.59L6 12l1.41-1.41 3.18 3.17 6.59-6.59L18.59 8.59l-8 8z"/></svg>
+              </span>
+              <div role="status" class="truncate text-xs font-bold text-zinc-100"><span id="printerStatusText">جاري معالجة طلبك...</span></div>
+            </div>
+            <span id="printerStageBadge" class="font-latin text-[10px] font-extrabold uppercase tracking-wider text-gold-400 shrink-0">PROCESSING</span>
+          </div>
+        </div>
+        <div aria-hidden="true" class="printer-slot"></div>
+      </div>
+
+      <div class="printer-output-window">
+        <div id="receiptPaperWrapper" class="receipt-paper-wrapper">
+          <article class="receipt-paper text-right text-xs rounded-b-lg">
+            <div class="text-center border-b-2 border-dashed border-zinc-300 pb-3 mb-3">
+              <p class="font-latin font-black text-base tracking-wider text-obsidian-950">SP STORE</p>
+              <p class="text-[10px] font-bold text-zinc-500 mt-0.5">وصل تأكيد الطلب • الدفع عند الاستلام</p>
+            </div>
+            <div id="receiptDetails" class="space-y-2.5 text-obsidian-950"></div>
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-zinc-300 text-center space-y-3">
+              <p class="text-[11px] text-zinc-600 leading-relaxed">سيتصل بك فريقنا لتأكيد الإرسال. للاستفسار: <span dir="ltr" class="font-latin font-bold text-obsidian-950">0542 31 37 38</span></p>
+              <button id="printerCloseBtn" onclick="closePrinterModal()" class="gold-btn w-full py-2.5 rounded-xl font-black text-xs cursor-pointer opacity-0 pointer-events-none transition-opacity duration-300">إغلاق والعودة للمتجر</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = "8867233874:AAHIEIh8GH8j_9U1E4ZPiDAc20BopGEm3nE";
+    const TELEGRAM_CHAT_ID = "-1005901296037";
+
+    const PRODUCTS = [
+      {
+        name: "Smart Light Sound Machine",
+        price: 1700,
+        oldPrice: 2000,
+        img: "product1.jpg",
+        fallbackImg: "https://placehold.co/600x600/111114/E6C265?text=Smart+Light"
+      },
+      {
+        name: "USB STAR LIGHT",
+        price: 2400,
+        oldPrice: 3500,
+        img: "starlight1.jpg",
+        fallbackImg: "https://placehold.co/600x600/111114/E6C265?text=USB+STAR+LIGHT"
+      }
+    ];
+
+    let activeProduct = PRODUCTS[0];
+
+    // Infinite Marquee
+    (function initInfiniteMarquee() {
+      const viewport = document.getElementById('topNoticeMarquee');
+      const track = document.getElementById('topNoticeTrack');
+      const group1 = document.getElementById('topNoticeGroup1');
+      const group2 = document.getElementById('topNoticeGroup2');
+      if (!viewport || !track || !group1 || !group2) return;
+      group2.innerHTML = group1.innerHTML;
+      let speed = 48, offset = 0, lastTime = null;
+      function step(now) {
+        if (lastTime !== null) {
+          offset += speed * ((now - lastTime) / 1000);
+          if (group1.offsetWidth > 0 && offset >= group1.offsetWidth) offset -= group1.offsetWidth;
+          track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+        }
+        lastTime = now;
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // Mini Sliders Logic
+    function goSlide(prodIdx, slideIdx) {
+      const slider = document.getElementById(`slider-${prodIdx}`);
+      if (!slider) return;
+      slider.scrollTo({ left: slideIdx * slider.clientWidth, behavior: 'smooth' });
+      updateSliderDots(prodIdx, slideIdx);
+    }
+
+    function updateSliderDots(prodIdx, activeIdx) {
+      const counter = document.getElementById(`counter-${prodIdx}`);
+      if (counter) counter.textContent = `${activeIdx + 1}/3`;
+      document.querySelectorAll(`.dot-${prodIdx}`).forEach((dot, i) => {
+        if (i === activeIdx) {
+          dot.classList.remove('w-1.5', 'bg-white/60');
+          dot.classList.add('w-4', 'bg-gold-400');
+        } else {
+          dot.classList.remove('w-4', 'bg-gold-400');
+          dot.classList.add('w-1.5', 'bg-white/60');
+        }
+      });
+    }
+
+    [0, 1].forEach((pIdx) => {
+      const s = document.getElementById(`slider-${pIdx}`);
+      if (s) {
+        s.addEventListener('scroll', () => {
+          const i = Math.round(s.scrollLeft / s.clientWidth);
+          if (i >= 0 && i <= 2) updateSliderDots(pIdx, i);
+        }, { passive: true });
+      }
+    });
+
+    // Full Wilayas Tariffs List
+    const wilayasTariffs = [
+      { code: "01", name: "أدرار", home: 1500, desk: 1000 },
+      { code: "02", name: "الشلف", home: 800, desk: 500 },
+      { code: "03", name: "الأغواط", home: 1000, desk: 600 },
+      { code: "04", name: "أم البواقي", home: 800, desk: 500 },
+      { code: "05", name: "باتنة", home: 800, desk: 500 },
+      { code: "06", name: "بجاية", home: 800, desk: 500 },
+      { code: "07", name: "بسكرة", home: 1000, desk: 600 },
+      { code: "08", name: "بشار", home: 1200, desk: 800 },
+      { code: "09", name: "البليدة", home: 800, desk: 500 },
+      { code: "10", name: "البويرة", home: 800, desk: 500 },
+      { code: "11", name: "تمنراست", home: 2000, desk: 1500 },
+      { code: "12", name: "تبسة", home: 800, desk: 500 },
+      { code: "13", name: "تلمسان", home: 900, desk: 600 },
+      { code: "14", name: "تيارت", home: 900, desk: 600 },
+      { code: "15", name: "تيزي وزو", home: 800, desk: 500 },
+      { code: "16", name: "الجزائر العاصمة", home: 700, desk: 450 },
+      { code: "17", name: "الجلفة", home: 1000, desk: 600 },
+      { code: "18", name: "جيجل", home: 800, desk: 500 },
+      { code: "19", name: "سطيف", home: 800, desk: 500 },
+      { code: "20", name: "سعيدة", home: 900, desk: 600 },
+      { code: "21", name: "سكيكدة", home: 800, desk: 500 },
+      { code: "22", name: "سيدي بلعباس", home: 800, desk: 500 },
+      { code: "23", name: "عنابة", home: 700, desk: 450 },
+      { code: "24", name: "قالمة", home: 600, desk: 400 },
+      { code: "25", name: "قسنطينة", home: 800, desk: 500 },
+      { code: "26", name: "المدية", home: 800, desk: 500 },
+      { code: "27", name: "مستغانم", home: 800, desk: 500 },
+      { code: "28", name: "المسيلة", home: 800, desk: 500 },
+      { code: "29", name: "معسكر", home: 850, desk: 500 },
+      { code: "30", name: "ورقلة", home: 1100, desk: 700 },
+      { code: "31", name: "وهران", home: 800, desk: 500 },
+      { code: "32", name: "البيض", home: 1200, desk: 800 },
+      { code: "33", name: "إليزي", home: 1900, desk: 1500 },
+      { code: "34", name: "برج بوعريريج", home: 800, desk: 500 },
+      { code: "35", name: "بومرداس", home: 800, desk: 500 },
+      { code: "36", name: "الطارف", home: 700, desk: 450 },
+      { code: "37", name: "تندوف", home: 1600, desk: 1000 },
+      { code: "38", name: "تيسمسيلت", home: 800, desk: 500 },
+      { code: "39", name: "الوادي", home: 1100, desk: 700 },
+      { code: "40", name: "خنشلة", home: 800, desk: 500 },
+      { code: "41", name: "سوق أهراس", home: 800, desk: 500 },
+      { code: "42", name: "تيبازة", home: 800, desk: 500 },
+      { code: "43", name: "ميلة", home: 800, desk: 500 },
+      { code: "44", name: "عين الدفلى", home: 800, desk: 500 },
+      { code: "45", name: "النعامة", home: 1200, desk: 800 },
+      { code: "46", name: "عين تموشنت", home: 800, desk: 500 },
+      { code: "47", name: "غرداية", home: 1100, desk: 700 },
+      { code: "48", name: "غليزان", home: 900, desk: 600 },
+      { code: "49", name: "تيميمون", home: 1500, desk: 1000 },
+      { code: "51", name: "أولاد جلال", home: 1000, desk: 600 },
+      { code: "52", name: "بني عباس", home: 1200, desk: 800 },
+      { code: "53", name: "عين صالح", home: 1800, desk: 1200 },
+      { code: "55", name: "تقرت", home: 1100, desk: 700 },
+      { code: "57", name: "المغير", home: 1100, desk: null },
+      { code: "58", name: "المنيعة", home: 1100, desk: 700 }
+    ];
+
+    function renderWilayaItems(query = '') {
+      const container = document.getElementById('modalWilayaItems');
+      const rawVal = document.getElementById('mWilaya').value;
+      const selectedIdx = rawVal === '' ? -1 : Number(rawVal);
+      const q = query.trim().toLowerCase();
+
+      const html = wilayasTariffs.map((w, idx) => {
+        if (q && !w.code.includes(q) && !w.name.toLowerCase().includes(q)) return '';
+        const isSelected = idx === selectedIdx;
+        const deskBadge = w.desk !== null
+          ? `<span class="text-[10px] text-zinc-400">مكتب ${w.desk} DA</span>`
+          : `<span class="text-[10px] text-zinc-500">منزل فقط</span>`;
+
+        return `
+          <button type="button" onclick="selectWilaya(${idx})"
+            class="w-full px-3 py-2 rounded-xl flex items-center justify-between text-right transition cursor-pointer ${isSelected ? 'bg-gold-500/20 border border-gold-500/50 text-white font-extrabold' : 'hover:bg-zinc-800/80 text-zinc-200 font-semibold'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-latin text-[11px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-gold-500 text-obsidian-950' : 'bg-zinc-800 text-gold-400'}">${w.code}</span>
+              <span class="text-xs truncate">${w.name}</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0 mr-2 font-latin">
+              <span class="text-[11px] font-extrabold text-gold-400">${w.home} DA</span>
+              ${deskBadge}
+            </div>
+          </button>
+        `;
+      }).join('');
+      container.innerHTML = html || `<p class="text-center text-xs text-zinc-500 py-4">لا توجد ولاية مطابقة</p>`;
+    }
+
+    function toggleWilayaMenu() {
+      const dropdown = document.getElementById('modalWilayaDropdown');
+      if (dropdown.classList.contains('hidden')) {
+        document.getElementById('modalWilayaSearch').value = '';
+        renderWilayaItems('');
+        dropdown.classList.remove('hidden');
+      } else {
+        dropdown.classList.add('hidden');
+      }
+    }
+
+    function filterWilayaList() {
+      renderWilayaItems(document.getElementById('modalWilayaSearch').value);
+    }
+
+    function selectWilaya(idx) {
+      document.getElementById('mWilaya').value = idx;
+      document.getElementById('modalWilayaDropdown').classList.add('hidden');
+      document.getElementById('modalWilayaBtn').classList.remove('border-red-500', 'ring-2', 'ring-red-500/20');
+      recalcModalForm();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#modalWilayaPicker')) {
+        document.getElementById('modalWilayaDropdown').classList.add('hidden');
+      }
+    });
+
+    function openProductOrder(index) {
+      activeProduct = PRODUCTS[index];
+      const imgEl = document.getElementById('mProductImg');
+      imgEl.src = activeProduct.img;
+      imgEl.onerror = () => { imgEl.src = activeProduct.fallbackImg; };
+
+      document.getElementById('mProductTitle').textContent = activeProduct.name;
+      document.getElementById('mProductOldPrice').textContent = activeProduct.oldPrice + ' DA';
+      document.getElementById('mProductUnitPrice').textContent = activeProduct.price + ' DA';
+      document.getElementById('mQty').value = 1;
+
+      recalcModalForm();
+      const modal = document.getElementById('quickModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuickModal() {
+      const modal = document.getElementById('quickModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalQty(delta) {
+      const input = document.getElementById('mQty');
+      input.value = Math.min(10, Math.max(1, Number(input.value) + delta));
+      recalcModalForm();
+    }
+
+    function recalcModalForm() {
+      const rawVal = document.getElementById('mWilaya').value;
+      const qty = Number(document.getElementById('mQty').value) || 1;
+      const productSubtotal = activeProduct.price * qty;
+
+      const labelEl = document.getElementById('modalWilayaSelectedLabel');
+      const priceBadgeEl = document.getElementById('modalWilayaSelectedPrice');
+      const deskRadio = document.getElementById('mTypeDesk');
+      const homeRadio = document.getElementById('mTypeHome');
+      const deskLabel = document.getElementById('mTypeDeskLabel');
+      const deskNotice = document.getElementById('mDeskNotice');
+
+      if (rawVal === '') {
+        labelEl.textContent = 'اختر ولايتك...';
+        labelEl.classList.add('text-zinc-400'); labelEl.classList.remove('text-white');
+        priceBadgeEl.classList.add('hidden');
+        document.getElementById('mHomePriceTag').textContent = 'اختر الولاية';
+        document.getElementById('mDeskPriceTag').textContent = 'اختر الولاية';
+        deskRadio.disabled = false; deskLabel.classList.remove('opacity-40', 'cursor-not-allowed');
+        deskNotice.classList.add('hidden');
+
+        const isDesk = document.querySelector('input[name="modalDeliveryType"]:checked').value === 'desk';
+        document.getElementById('modalAddressWrapper').classList.toggle('hidden', isDesk);
+        document.getElementById('mAddress').required = !isDesk;
+
+        document.getElementById('mProductPrice').textContent = productSubtotal + ' DA';
+        document.getElementById('mMethodLabel').textContent = isDesk ? 'للمكتب' : 'للمنزل';
+        document.getElementById('mShipping').textContent = '--';
+        document.getElementById('mTotal').textContent = productSubtotal + ' DA + التوصيل';
+        return;
+      }
+
+      const w = wilayasTariffs[Number(rawVal)];
+      document.getElementById('mHomePriceTag').textContent = w.home + ' DA';
+      if (w.desk === null) {
+        document.getElementById('mDeskPriceTag').textContent = 'غير متوفر';
+        deskRadio.disabled = true; deskLabel.classList.add('opacity-40', 'cursor-not-allowed');
+        if (deskRadio.checked) { homeRadio.checked = true; deskNotice.classList.remove('hidden'); }
+      } else {
+        document.getElementById('mDeskPriceTag').textContent = w.desk + ' DA';
+        deskRadio.disabled = false; deskLabel.classList.remove('opacity-40', 'cursor-not-allowed');
+        deskNotice.classList.add('hidden');
+      }
+
+      const isDesk = document.querySelector('input[name="modalDeliveryType"]:checked').value === 'desk' && w.desk !== null;
+      const shippingCost = isDesk ? w.desk : w.home;
+      const total = productSubtotal + shippingCost;
+
+      labelEl.textContent = `${w.code} - ${w.name}`;
+      labelEl.classList.remove('text-zinc-400'); labelEl.classList.add('text-white');
+      priceBadgeEl.textContent = `${shippingCost} DA`; priceBadgeEl.classList.remove('hidden');
+
+      document.getElementById('modalAddressWrapper').classList.toggle('hidden', isDesk);
+      document.getElementById('mAddress').required = !isDesk;
+      if (isDesk) document.getElementById('mAddress').value = '';
+
+      document.getElementById('mProductPrice').textContent = productSubtotal + ' DA';
+      document.getElementById('mMethodLabel').textContent = isDesk ? 'للمكتب' : 'للمنزل';
+      document.getElementById('mShipping').textContent = shippingCost + ' DA';
+      document.getElementById('mTotal').textContent = total + ' DA';
+    }
+
+    // Printer Controller
+    let printerTimer = null;
+    function setPrinterStage(stage) {
+      const overlay = document.getElementById('printerOverlay');
+      const spinner = document.getElementById('printerSpinnerIcon');
+      const check = document.getElementById('printerCheckIcon');
+      const statusText = document.getElementById('printerStatusText');
+      const stageBadge = document.getElementById('printerStageBadge');
+      const led = document.getElementById('printerLed');
+      const paperWrapper = document.getElementById('receiptPaperWrapper');
+      const closeBtn = document.getElementById('printerCloseBtn');
+
+      overlay.classList.remove('hidden'); overlay.classList.add('flex');
+
+      if (stage === 'processing') {
+        spinner.classList.remove('hidden'); check.classList.add('hidden');
+        statusText.textContent = 'جاري معالجة طلبك...';
+        stageBadge.textContent = 'PROCESSING'; stageBadge.className = 'font-latin text-[10px] font-extrabold text-gold-400 shrink-0';
+        led.className = 'w-2.5 h-2.5 rounded-full bg-gold-400 led-blink';
+        paperWrapper.classList.remove('is-printing', 'is-complete');
+        closeBtn.classList.add('opacity-0', 'pointer-events-none');
+      } else if (stage === 'printing') {
+        spinner.classList.remove('hidden'); check.classList.add('hidden');
+        statusText.textContent = 'جاري طباعة وصل الطلب...';
+        stageBadge.textContent = 'PRINTING'; stageBadge.className = 'font-latin text-[10px] font-extrabold text-amber-300 shrink-0';
+        paperWrapper.classList.remove('is-printing', 'is-complete');
+        void paperWrapper.offsetWidth;
+        paperWrapper.classList.add('is-printing');
+      } else if (stage === 'complete') {
+        spinner.classList.add('hidden'); check.classList.remove('hidden');
+        statusText.textContent = 'تم تأكيد طلبك بنجاح';
+        stageBadge.textContent = 'COMPLETE'; stageBadge.className = 'font-latin text-[10px] font-extrabold text-emerald-400 shrink-0';
+        led.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        paperWrapper.classList.remove('is-printing'); paperWrapper.classList.add('is-complete');
+        closeBtn.classList.remove('opacity-0', 'pointer-events-none');
+      }
+    }
+
+    function closePrinterModal() {
+      if (printerTimer) { clearTimeout(printerTimer); printerTimer = null; }
+      const overlay = document.getElementById('printerOverlay');
+      overlay.classList.add('hidden'); overlay.classList.remove('flex');
+    }
+
+    // Submit Order -> Telegram + Receipt Printer
+    document.getElementById('modalOrderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wilayaVal = document.getElementById('mWilaya').value;
+      if (wilayaVal === '') {
+        document.getElementById('modalWilayaBtn').classList.add('border-red-500', 'ring-2', 'ring-red-500/20');
+        toggleWilayaMenu();
+        return;
+      }
+
+      const submitBtn = document.getElementById('modalSubmitBtn');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true; submitBtn.textContent = "جاري تسجيل طلبك...";
+
+      const firstName = document.getElementById('mFirstName').value.trim();
+      const lastName = document.getElementById('mLastName').value.trim();
+      const phone = document.getElementById('mPhone').value.trim();
+      const wilayaObj = wilayasTariffs[Number(wilayaVal)];
+      const method = document.querySelector('input[name="modalDeliveryType"]:checked').value;
+      const address = document.getElementById('mAddress').value.trim();
+      const qty = Number(document.getElementById('mQty').value) || 1;
+
+      closeQuickModal();
+      setPrinterStage('processing');
+
+      const orderRef = 'SP-' + Math.floor(10000 + Math.random() * 90000);
+      const isDesk = (method === 'desk' && wilayaObj.desk !== null);
+      const shippingCost = isDesk ? wilayaObj.desk : wilayaObj.home;
+      const methodText = isDesk ? 'توصيل للمكتب' : 'توصيل إلى المنزل';
+      const productSubtotal = activeProduct.price * qty;
+      const total = productSubtotal + shippingCost;
+      const locationDisplay = isDesk ? `${wilayaObj.code} - ${wilayaObj.name} (مكتب التوصيل)` : `${wilayaObj.code} - ${wilayaObj.name} (${address})`;
+
+      const messageText =
+        `🛍️ *طلب جديد — SP STORE*
+` +
+        `━━━━━━━━━━━━━━━━━━
+` +
+        `🔖 *رقم الطلب:* ${orderRef}
+` +
+        `📦 *المنتج:* ${activeProduct.name}
+` +
+        `🔢 *الكمية:* ${qty}
+` +
+        `👤 *الاسم:* ${firstName}
+` +
+        `👤 *اللقب:* ${lastName}
+` +
+        `📞 *رقم الهاتف:* ${phone}
+` +
+        `🚚 *طريقة التوصيل:* ${methodText}
+` +
+        `📍 *الولاية:* ${wilayaObj.code} - ${wilayaObj.name}
+` +
+        (isDesk ? `` : `🏠 *البلدية / العنوان:* ${address}
+`) +
+        `🏷️ *سعر المنتج:* ${productSubtotal} DA
+` +
+        `💵 *سعر التوصيل:* ${shippingCost} DA
+` +
+        `💰 *السعر الإجمالي:* ${total} DA
+` +
+        `━━━━━━━━━━━━━━━━━━`;
+
+      try {
+        const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: messageText, parse_mode: "Markdown" })
+        });
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.description || "تعذر الإرسال إلى التلغرام");
+
+        const now = new Date();
+        const orderDate = now.toLocaleDateString('en-GB') + ' • ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+        document.getElementById('receiptDetails').innerHTML = `
+          <div class="bg-zinc-100 border border-zinc-200 rounded-lg p-2.5 flex items-center justify-between">
+            <div><span class="block text-[10px] text-zinc-500 font-bold">رقم الطلب</span><span class="font-latin font-black text-sm text-obsidian-950">${orderRef}</span></div>
+            <div class="text-left"><span class="block text-[10px] text-zinc-500 font-bold">التاريخ</span><span class="font-latin text-[11px] font-bold text-zinc-700" dir="ltr">${orderDate}</span></div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <div class="flex justify-between"><span class="text-zinc-500">المنتج:</span><span class="font-latin font-bold text-obsidian-950">${activeProduct.name} (×${qty})</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">الزبون:</span><span class="font-bold text-obsidian-950">${firstName} ${lastName}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">الهاتف:</span><span class="font-latin font-bold text-obsidian-950" dir="ltr">${phone}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">التوصيل:</span><span class="font-bold text-gold-600">${methodText}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-zinc-500 shrink-0">الوجهة:</span><span class="font-bold text-obsidian-950 text-left">${locationDisplay}</span></div>
+          </div>
+          <div class="bg-zinc-50 rounded-lg p-3 border border-zinc-200 space-y-1.5 mt-2">
+            <div class="flex justify-between"><span class="text-zinc-500">سعر المنتج:</span><span class="font-latin font-bold text-obsidian-950">${productSubtotal} DA</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">سعر التوصيل:</span><span class="font-latin font-bold text-obsidian-950">${shippingCost} DA</span></div>
+            <div class="flex justify-between items-center pt-2 border-t border-dashed border-zinc-300 text-sm">
+              <span class="font-black text-obsidian-950">الإجمالي:</span>
+              <span class="font-latin font-black text-base text-gold-600">${total} DA</span>
+            </div>
+          </div>
+        `;
+
+        e.target.reset();
+        document.getElementById('mWilaya').value = "";
+        recalcModalForm();
+
+        setPrinterStage('printing');
+        printerTimer = setTimeout(() => { setPrinterStage('complete'); }, 1850);
+      } catch (err) {
+        closePrinterModal();
+        alert("تعذر إرسال الطلب: " + err.message);
+      } finally {
+        submitBtn.disabled = false; submitBtn.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+</html>
